@@ -336,23 +336,27 @@ with gr.Blocks(theme=gr.themes.Default(primary_hue="indigo", neutral_hue="slate"
             histories = get_user_history_by_username(u)
             choices = [f"{i+1}. {h[0]}" for i, h in enumerate(histories)] if histories else []
             return (
-                gr.update(visible=False), # ซ่อนหน้า Auth
-                gr.update(visible=True),  # แสดงหน้า App
+                gr.update(visible=False),
+                gr.update(visible=True),
                 gr.update(value=f'<div style="text-align: center; color: #58b6fb; font-size: 1.1rem; font-weight: 600;">ยินดีต้อนรับคุณ {u} (เครดิตคงเหลือ: {credits})</div>'),
+                "",
                 u,
                 credits,
                 gr.update(visible=True),
                 gr.update(choices=choices),
-                # --- รีเซ็ตค่าเริ่มต้นของอินพุตต่างๆ ---
-                gr.update(value=""),                                   # api_key_input
-                gr.update(value="ดราม่าโรแมนติก / ซึ้งกินใจ"),            # genre_input
-                gr.update(value="1 เครดิต (2 ตอน / 8 ฉาก)"),             # package_input
-                gr.update(value=""),                                   # detail_input
-                gr.update(value="")                                    # avoid_input
+                gr.update(value=""),
+                gr.update(value="ดราม่าโรแมนติก / ซึ้งกินใจ"),
+                gr.update(value="1 เครดิต (2 ตอน / 8 ฉาก)"),
+                gr.update(value=""),
+                gr.update(value="")
             )
         else:
             return (
-                gr.update(visible=True), gr.update(visible=False), "✕ ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", "", 0, gr.update(visible=False), gr.update(choices=[]),
+                gr.update(visible=True),
+                gr.update(visible=False),
+                gr.update(),
+                '<div style="color: #f87171; text-align: center; margin-top: 10px; font-weight: 600;">❌ ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง (หรือฐานข้อมูลกำลังเชื่อมต่อ)</div>',
+                "", 0, gr.update(visible=False), gr.update(choices=[]),
                 gr.update(), gr.update(), gr.update(), gr.update(), gr.update()
             )
 
@@ -360,9 +364,11 @@ with gr.Blocks(theme=gr.themes.Default(primary_hue="indigo", neutral_hue="slate"
         fn=handle_login,
         inputs=[login_user_input, login_pass_input],
         outputs=[
-            auth_section, app_section, auth_status, logged_in_user, user_credits, history_container, history_dropdown,
-            api_key_input, genre_input, package_input, detail_input, avoid_input # เพิ่มตัวแปรอินพุตสำหรับรีเซ็ต
-        ]
+            auth_section, app_section, auth_status, login_status, logged_in_user, user_credits, history_container, history_dropdown,
+            api_key_input, genre_input, package_input, detail_input, avoid_input
+        ],
+        queue=False,
+        show_progress="hidden"
     )
 
     logout_btn.click(
@@ -375,12 +381,11 @@ with gr.Blocks(theme=gr.themes.Default(primary_hue="indigo", neutral_hue="slate"
             "",
             "",
             gr.update(visible=False),
-            # --- รีเซ็ตค่าเมื่อออกจากระบบ ---
-            gr.update(value=""),                                  # api_key_input
-            gr.update(value="ดราม่าโรแมนติก / ซึ้งกินใจ"),           # genre_input
-            gr.update(value="1 เครดิต (2 ตอน / 8 ฉาก)"),            # package_input
-            gr.update(value=""),                                  # detail_input
-            gr.update(value="")                                   # avoid_input
+            gr.update(value=""),
+            gr.update(value="ดราม่าโรแมนติก / ซึ้งกินใจ"),
+            gr.update(value="1 เครดิต (2 ตอน / 8 ฉาก)"),
+            gr.update(value=""),
+            gr.update(value="")
         ),
         outputs=[
             auth_section, 
@@ -392,7 +397,9 @@ with gr.Blocks(theme=gr.themes.Default(primary_hue="indigo", neutral_hue="slate"
             login_pass_input,
             history_container,
             api_key_input, genre_input, package_input, detail_input, avoid_input
-        ]
+        ],
+        queue=False,
+        show_progress="hidden"
     )
 
     # ผูก Event ปุ่มกด พร้อมล็อกอินพุตทั้งหมดขณะกำลังสร้างซีรีส์
