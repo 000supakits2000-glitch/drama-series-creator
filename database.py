@@ -78,7 +78,7 @@ def register_user(username, password):
     try:
         with conn.cursor() as cur:
             cur.execute(
-                "INSERT INTO users (username, password, credits) VALUES (%s, %s, 10)",
+                "INSERT INTO users (username, password, credits) VALUES (%s, %s, 1)",
                 (username.strip(), password)
             )
             conn.commit()
