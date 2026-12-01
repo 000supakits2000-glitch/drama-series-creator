@@ -1,3 +1,7 @@
+import os
+import psycopg2
+from psycopg2 import pool
+from psycopg2.extras import RealDictCursor
 DB_URL = os.getenv("DATABASE_URL")
 db_pool = None
 
