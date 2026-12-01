@@ -1,0 +1,18 @@
+name: Keep Supabase Awake
+
+on:
+  schedule:
+    # รันทุกๆ 3 วัน เวลา 07:00 น. เวลาไทย (00:00 UTC)
+    - cron: '0 0 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase Database
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          psql "$DATABASE_URL" -c "SELECT 1;"
+          echo "Supabase pinged successfully at $(date -u)"
