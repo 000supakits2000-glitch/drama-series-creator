@@ -237,6 +237,7 @@ with gr.Blocks(theme=gr.themes.Default(primary_hue="indigo", neutral_hue="slate"
                         outputs=login_pass_input
                     )
                     login_btn = gr.Button("🔑 เข้าสู่ระบบ", elem_classes="primary-btn")
+                    login_status = gr.HTML("", elem_classes="auth-status")
         
                 with gr.Tab("💖สมัครสมาชิกใหม่"):
                     reg_user_input = gr.Textbox(label="ตั้งชื่อผู้ใช้ (Username)")
